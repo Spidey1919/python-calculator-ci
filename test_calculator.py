@@ -1,4 +1,4 @@
-from calculator import add, subtract, multiply, divide
+from calculator import add, subtract, multiply, divide, power
 
 
 def test_addition():
@@ -15,6 +15,9 @@ def test_multiplication():
 
 def test_division():
     assert divide(10, 5) == 2
+
+def test_power():
+    assert power(2, 3) == 8   
 
 
 def test_division_by_zero():
