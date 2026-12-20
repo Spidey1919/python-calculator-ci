@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main  
+env:
+  APP_NAME: calculator
+  ENVIRONMENT: testing        
 
 jobs:
   test:
@@ -25,3 +31,7 @@ jobs:
 
       - name: Run calculator tests
         run: python -m pytest -v
+        name: Display environment variables
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $ENVIRONMENT"
