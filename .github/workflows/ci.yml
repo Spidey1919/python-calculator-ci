@@ -36,3 +36,14 @@ jobs:
         run: |
           echo "Application: $APP_NAME"
           echo "Environment: $ENVIRONMENT"
+          echo "GitHub Secret: $MY_TEST_SECRET"
+          - name: Check GitHub Secret
+        env:
+          MY_TEST_SECRET: ${{ secrets.MY_TEST_SECRET }}
+        run: |
+          if [ -n "$MY_TEST_SECRET" ]; then
+            echo "GitHub Secret is available!"
+          else
+            echo "GitHub Secret is missing!"
+            exit 1
+          fi
