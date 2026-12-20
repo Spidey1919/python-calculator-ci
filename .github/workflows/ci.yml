@@ -31,7 +31,7 @@ jobs:
 
       - name: Run calculator tests
         run: python -m pytest -v
-        name: Display environment variables
+       name: Display environment variables
         run: |
           echo "Application: $APP_NAME"
           echo "Environment: $ENVIRONMENT"
