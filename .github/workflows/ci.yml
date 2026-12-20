@@ -41,7 +41,13 @@ jobs:
 
 
       - name: Run calculator tests
-        run: python -m pytest -v
+        run: python -m pytest -v --junitxml=test-results.xml
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-test-report-${{ matrix.python-version }}
+          path: test-results.xml  
 
       - name: Display environment variables
         run: |
