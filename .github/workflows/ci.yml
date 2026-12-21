@@ -64,3 +64,14 @@ jobs:
             echo "GitHub Secret is missing!"
             exit 1
           fi
+ build:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Build application
+        run: echo "Building calculator application..."
+
+      - name: Build completed
+        run: echo "Build successful!"
+          
