@@ -85,6 +85,7 @@ jobs:
 
     steps:
       - name: Show test result
-        run: echo "Test job result: ${{ needs.test.result }}"
+        run: |
+           echo "Test job result: ${{ needs.test.result }}"
         
       
