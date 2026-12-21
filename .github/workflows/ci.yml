@@ -84,8 +84,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Show pipeline result
-        run: echo "Test pipeline has finished..."
+      - name: Show test result
+        run: echo "Test job result: ${{ needs.test.result }}"
         
-      - name:  Show reporting status
-        run: echo "Reporting job completed"
+      
