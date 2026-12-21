@@ -78,3 +78,14 @@ jobs:
       - name: Show failure message
         if: failure()
         run: echo "something went wrong!"          
+  report:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show pipeline result
+        run: echo "Test pipeline has finished..."
+        
+      - name:  Show reporting status
+        run: echo "Reporting job completed"
