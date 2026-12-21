@@ -64,7 +64,7 @@ jobs:
             echo "GitHub Secret is missing!"
             exit 1
           fi
-build:
+  build:
     needs: test
     runs-on: ubuntu-latest
 
