@@ -72,6 +72,9 @@ jobs:
       - name: Build application
         run: echo "Building calculator application..."
 
-      - name: Build completed
-        run: echo "Build successful!"
-          
+      - name: Show success message
+        if: success()
+        run: echo "Everything completed successfully"
+      - name: Show failure message
+        if: failure()
+        run: echo "something went wrong!"          
